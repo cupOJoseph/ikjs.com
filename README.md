@@ -1,12 +1,12 @@
 # ikjs.com
 
-A small, static portfolio of twenty public projects by Joseph Schiarizzi. No build step is required: open `index.html` locally or serve the repository root with any static file server.
+A small, static portfolio of personal projects by Joseph Schiarizzi. No build step is required: open `index.html` locally or serve the repository root with any static file server.
 
 ## Editing
 
 - Project cards and their links are in `index.html`.
 - Colors, layout, and decorative art are in `styles.css`.
-- Category filtering is in `script.js`.
+- Project artwork is in `images/`.
 
 The selection favors original public projects with a distinct idea, useful demonstration, or substantive implementation. It spans creative tools, civic data, games, and onchain systems. The repository links are the canonical project links; demo links are included only where a project provides one.
 
