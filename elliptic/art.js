@@ -1,4 +1,4 @@
-// Browser equivalent of EllipticContours.renderSVG; all coordinates are integers.
+// Browser equivalent of EllipticContours.renderSVG.
 const presets = [
   ["Ultramarine", -5, 5, 30, 13, 1, true, false, "#263dbc", "#eaece0"],
   ["Carmine orbit", -3, 1, 22, 17, 2, true, false, "#a53937", "#f6dfcf"],
@@ -71,30 +71,42 @@ const keys = [
 function fromPreset(row) {
   return { ...Object.fromEntries(keys.map((k, i) => [k, row[i + 1]])), gradient: 0, startAngle: 0 };
 }
-function render(s) {
-  let path = "",
-    connected = false,
-    layers = "";
+// Coordinates are in hundredths of an SVG unit. Tangents come from 2y dy/dx = 3x² + a.
+function branch(a, b) {
+  let path = "", last;
+  const pair = (x, y) => (x / 100) + " " + (y / 100);
+  function handle(p, dx, dy) {
+    const steep = Math.abs(p.ty) > p.tx;
+    const run = steep ? Math.abs(dy) : dx;
+    const divisor = 3 * (steep ? Math.abs(p.ty) : p.tx);
+    return divisor ? [Math.trunc(run*p.tx/divisor), Math.trunc(run*p.ty/divisor)] : [0, 0];
+  }
+  function append(p) {
+    if (!last) path += "M" + pair(p.x,p.y);
+    else {
+      const dx = p.x-last.x, dy = p.y-last.y;
+      const [ax,ay] = handle(last,dx,dy), [bx,by] = handle(p,dx,dy);
+      path += "C" + pair(last.x+ax,last.y+ay) + " " + pair(p.x-bx,p.y-by) + " " + pair(p.x,p.y);
+    }
+    last = p;
+  }
   let previous = 0;
-  for (let x = -96; x <= 96; x++) {
-    const v = x * x * x + 256 * s.a * x + 4096 * s.b;
-    if (x > -96 && previous * v < 0) {
-      const rootPixel = Math.floor((x + 95 + previous / (previous - v)) * 2.5);
-      path += (previous < 0 ? "M" : "L") + rootPixel + " 240";
-      connected = v > 0;
+  for (let x=-96; x<=96; ++x) {
+    const v = x*x*x + 256*a*x + 4096*b;
+    if (previous*v < 0) {
+      const cross = (x+95)*250 + Math.trunc(250*previous/(previous-v));
+      append({x:cross, y:24000, tx:0, ty:previous<v ? -1 : 1});
     }
     previous = v;
-    if (v < 0) {
-      connected = false;
-      continue;
-    }
-    path +=
-      (connected ? "L" : "M") +
-      Math.floor(((x + 96) * 5) / 2) +
-      " " +
-      (240 - Math.floor(Math.sqrt(v * 25) / 8));
-    connected = true;
+    if (v < 0) { last = null; continue; }
+    const height = Math.floor(Math.sqrt(v*15625)/2);
+    append({x:(x+96)*250, y:24000-height, tx:512*height, ty:-4000*(3*x*x+256*a)});
   }
+  return path;
+}
+function render(s) {
+  const path = branch(s.a,s.b);
+  let layers = "";
   for (let i = 0; i < s.layers; i++)
     layers +=
       '<use href="#curve" transform="rotate(' + ((s.startAngle ?? 0) + i * s.twist) + ' 240 240)"/>';

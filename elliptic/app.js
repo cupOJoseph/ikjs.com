@@ -26,6 +26,13 @@ function formula(s) {
         suffix;
   return "y² = x³" + term(s.a, "x") + term(s.b, "");
 }
+let mintPrice;
+function priceLabel() {
+  if (mintPrice === undefined) return "checking price…";
+  if (mintPrice === 0n) return "free mint + gas";
+  const decimals = (mintPrice % 10n**18n).toString().padStart(18, "0").replace(/0+$/, "");
+  return (mintPrice / 10n**18n) + (decimals ? "." + decimals : "") + " ETH + gas";
+}
 let timer;
 function message(text) {
   $("notice").textContent = text;
@@ -105,9 +112,9 @@ function update() {
         (el.textContent = !valid(style)
           ? "Singular curve. Adjust a or b to mint."
           : config?.local
-            ? "Local test chain · disposable demo account"
+            ? "Local test chain · " + priceLabel()
             : config?.address
-              ? (config.chainId === "0x1" ? "Ethereum mainnet" : "Chain " + parseInt(config.chainId, 16)) + " · free mint + gas"
+              ? (config.chainId === "0x1" ? "Ethereum mainnet" : "Chain " + parseInt(config.chainId, 16)) + " · " + priceLabel()
               : config?.chainId === "0x1" ? "Ethereum mainnet · awaiting collection deployment"
               : "Explore the studio and export your art while public minting is being set up."),
     );
@@ -289,10 +296,15 @@ async function mint() {
   try {
     const data = style.startAngle ? "0x17cdd53b" + encode(style) + word(style.gradient) + word(style.startAngle)
       : style.gradient ? "0x0bd29e57" + encode(style) + word(style.gradient) : "0x716988f1" + encode(style);
+    const previousPrice = mintPrice;
+    mintPrice = BigInt(await call("0x6817c76c"));
+    if (previousPrice !== mintPrice) return message("Mint price updated. Review the price and click mint again.");
+    const value = "0x" + mintPrice.toString(16);
     let hash;
     if (config.local) {
       const response = await fetch("/local-mint", {
         method: "POST",
+        headers: { "X-Mint-Value": value },
         body: data,
       });
       if (!response.ok) throw Error(await response.text());
@@ -311,7 +323,7 @@ async function mint() {
         });
       hash = await wallet.request({
         method: "eth_sendTransaction",
-        params: [{ from, to: config.address, data }],
+        params: [{ from, to: config.address, data, value }],
       });
     }
     for (let i = 0; i < 120; i++) {
@@ -339,8 +351,12 @@ update();
 if (location.protocol !== "file:")
   fetch("config.json")
     .then((r) => (r.ok ? r.json() : null))
-    .then((c) => {
+    .then(async (c) => {
       config = c;
+      if (config?.address) {
+        try { mintPrice = BigInt(await call("0x6817c76c")); }
+        catch { message("Mint price unavailable. Click mint to retry."); }
+      }
       update();
       if (tab === "editions") gallery(tab);
     })
