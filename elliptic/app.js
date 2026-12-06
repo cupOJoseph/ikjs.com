@@ -73,6 +73,7 @@ for (const [id, [name, ...colors]] of [["Solid ink"], ...gradients].entries()) {
   button.onclick = () => { style.gradient = id; update(); };
   $("paints").append(button);
 }
+const controlKeys = [...keys, "startAngle"];
 function update() {
   $("paints").style.setProperty("--solid-ink", style.ink);
   Array.from($("paints").children).forEach((button, id) =>
@@ -83,7 +84,7 @@ function update() {
   document
     .querySelectorAll(".formula")
     .forEach((el) => (el.textContent = formula(style)));
-  for (const k of keys) {
+  for (const k of controlKeys) {
     const input = $(k);
     if (input.type === "checkbox") input.checked = style[k];
     else input.value = style[k];
@@ -115,7 +116,8 @@ for (const [k, label, min, max, group] of [
   ["a", "Coefficient a", -8, 8, "geometry"],
   ["b", "Coefficient b", -8, 8, "geometry"],
   ["layers", "Layers", 1, 36, "geometry"],
-  ["twist", "Rotation (°)", 0, 90, "geometry"],
+  ["startAngle", "Starting angle (°)", 0, 359, "geometry"],
+  ["twist", "Layer step (°)", 0, 90, "geometry"],
   ["width", "Line width", 1, 8, "appearance"],
 ]) {
   const field = document.createElement("label");
@@ -134,7 +136,7 @@ for (const [k, label, min, max, group] of [
     'Value"></output>';
   $(group).append(field);
 }
-for (const k of keys)
+for (const k of controlKeys)
   $(k).oninput = (e) => {
     const el = e.target;
     style[k] =
@@ -162,6 +164,7 @@ $("random").onclick = () => {
   style.gradient = pick(gradients.length + 1);
   style.layers = 6 + pick(31);
   style.twist = 1 + pick(59);
+  style.startAngle = pick(360);
   update();
   addShuffle({ ...style });
 };
@@ -258,6 +261,7 @@ async function gallery(next, append = false) {
                 : "#" + values[j].toString(16).padStart(6, "0"),
         ]),
       );
+      s.startAngle = Number(values[10] || 0n);
       s.gradient = Number(values[9] || 0n);
       $("cards").append(card("Edition #" + id, s));
     }
@@ -282,7 +286,8 @@ async function mint() {
   busy = true;
   update();
   try {
-    const data = style.gradient ? "0x0bd29e57" + encode(style) + word(style.gradient) : "0x716988f1" + encode(style);
+    const data = style.startAngle ? "0x17cdd53b" + encode(style) + word(style.gradient) + word(style.startAngle)
+      : style.gradient ? "0x0bd29e57" + encode(style) + word(style.gradient) : "0x716988f1" + encode(style);
     let hash;
     if (config.local) {
       const response = await fetch("/local-mint", {

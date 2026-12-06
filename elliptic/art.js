@@ -69,7 +69,7 @@ const keys = [
   "paper",
 ];
 function fromPreset(row) {
-  return { ...Object.fromEntries(keys.map((k, i) => [k, row[i + 1]])), gradient: 0 };
+  return { ...Object.fromEntries(keys.map((k, i) => [k, row[i + 1]])), gradient: 0, startAngle: 0 };
 }
 function render(s) {
   let path = "",
@@ -97,7 +97,7 @@ function render(s) {
   }
   for (let i = 0; i < s.layers; i++)
     layers +=
-      '<use href="#curve" transform="rotate(' + i * s.twist + ' 240 240)"/>';
+      '<use href="#curve" transform="rotate(' + ((s.startAngle ?? 0) + i * s.twist) + ' 240 240)"/>';
   const colors = gradients[s.gradient - 1];
   let paint = "";
   if (colors) {
