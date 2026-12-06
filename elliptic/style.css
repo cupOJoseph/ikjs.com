@@ -196,7 +196,7 @@ h2 {
   background: var(--ink);
   color: white;
 }
-#cards, #shuffledCards {
+#cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
@@ -311,7 +311,7 @@ button:disabled {
     font-size: clamp(52px, 10vw, 76px);
     margin: 18px 0;
   }
-  #cards, #shuffledCards {
+  #cards {
     grid-template-columns: 1fr 1fr;
   }
   .hero figure {
@@ -327,6 +327,16 @@ button:disabled {
 }
 
 #cards[hidden], #shuffledCards[hidden] { display: none; }
+#shuffledCards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(160px, 23%, 275px);
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px 4px 12px;
+}
+#shuffledCards:empty { display: block; }
 #shuffledCards:empty::before { content: "Shuffle a curve in the studio to add it here."; }
 #shuffledCards .card { width: 100%; }
 #shuffledCards article > a { display: inline-block; margin-top: 8px; font-size: 13px; }

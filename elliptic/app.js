@@ -179,6 +179,7 @@ async function addShuffle(snapshot) {
   item.append(preview, download);
   list.prepend(item);
   gallery("shuffles");
+  list.scrollLeft = 0;
   try {
     const url = URL.createObjectURL(await renderPng(snapshot));
     preview.querySelector("img").src = url;

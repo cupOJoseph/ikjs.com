@@ -37,19 +37,6 @@
           </figcaption>
         </figure>
       </section>
-      <section id="gallery">
-        <div class="heading">
-          <h2>Gallery</h2>
-          <div class="tabs">
-            <button id="studies" aria-pressed="true">Studies</button
-            ><button id="shuffles" aria-pressed="false">Shuffles</button
-            ><button id="editions" aria-pressed="false">Minted</button>
-          </div>
-        </div>
-        <div id="cards"></div>
-        <div id="shuffledCards" hidden></div>
-        <button hidden id="more">Load more</button>
-      </section>
       <section id="studio">
         <div class="heading">
           <h2>Curve studio</h2>
@@ -88,6 +75,19 @@
             <div class="network"></div>
           </form>
         </div>
+      </section>
+      <section id="gallery">
+        <div class="heading">
+          <h2>Gallery</h2>
+          <div class="tabs">
+            <button id="studies" aria-pressed="true">Studies</button
+            ><button id="shuffles" aria-pressed="false">Shuffles</button
+            ><button id="editions" aria-pressed="false">Minted</button>
+          </div>
+        </div>
+        <div id="cards"></div>
+        <div id="shuffledCards" role="region" aria-label="Shuffled artworks" tabindex="0" hidden></div>
+        <button hidden id="more">Load more</button>
       </section>
     </main>
     <div id="notice" role="status" aria-live="polite"></div>
