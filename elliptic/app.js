@@ -90,12 +90,12 @@ function update() {
     if ($(k + "Value")) $(k + "Value").value = style[k];
   }
   mintButtons.forEach((el) => {
-    el.disabled = !config || busy || !valid(style);
+    el.disabled = !config?.address || busy || !valid(style);
     el.textContent = busy
       ? "Mint pending…"
       : config?.local
         ? "Mint local edition ↗"
-        : config ? "Mint this curve ↗" : "Minting opens soon";
+        : config?.address ? "Mint this curve ↗" : "Minting opens soon";
   });
   document
     .querySelectorAll(".network")
@@ -105,8 +105,9 @@ function update() {
           ? "Singular curve. Adjust a or b to mint."
           : config?.local
             ? "Local test chain · disposable demo account"
-            : config
-              ? "Chain " + parseInt(config.chainId, 16) + " · free mint + gas"
+            : config?.address
+              ? (config.chainId === "0x1" ? "Ethereum mainnet" : "Chain " + parseInt(config.chainId, 16)) + " · free mint + gas"
+              : config?.chainId === "0x1" ? "Ethereum mainnet · awaiting collection deployment"
               : "Explore the studio and export your art while public minting is being set up."),
     );
 }
@@ -230,8 +231,8 @@ async function gallery(next, append = false) {
     presets.forEach((row) => $("cards").append(card(row[0], fromPreset(row))));
     return;
   }
-  if (!config) {
-    $("cards").textContent = "Connect a deployment to view minted editions.";
+  if (!config?.address) {
+    $("cards").textContent = "Minted editions will appear here once the collection is deployed.";
     return;
   }
   try {
@@ -273,7 +274,7 @@ $("studies").onclick = () => gallery("studies");
 $("editions").onclick = () => gallery("editions");
 $("more").onclick = () => gallery("editions", true);
 async function mint() {
-  if (!config)
+  if (!config?.address)
     return message(
       "Preview mode. Run npm start in elliptic to mint on the local chain.",
     );
