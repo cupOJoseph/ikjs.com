@@ -10,11 +10,13 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ikjs.com/">
     <title>IKJS — Joseph Schiarizzi</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.svg?v=tree" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script>
       const journalPosts = new Set(["crazyex","dalton","stratton","bmh","NJ","105","rain","vortex","quarterway","schoolhouse","marion","grayson","500","damascus","nettles","aqua","goldens","laurelfalls","pikachu","post-20","mountainharbour","chickenpotpie","sadchinese","unclejohnny","lotsoffriends","janebald","firstslack","hemlockhallow","hotsprings2","Peckscorner","breakinginAlex","fontanafire","Fontana2","standingbear","maxpatch","HotSprings","000","Fontana","NOC","Spider Night","spine","Siler Bald","china king","Hi.there.world","herb.curve.fence","playfully.rulings.rebounds","approach","boars","neelsgap","unicoi","gooder","100","muskratCreek"]);
-      if (journalPosts.has(location.hash.slice(1))) {
+      let postId;
+      try { postId = decodeURIComponent(location.hash.slice(1)); } catch {}
+      if (journalPosts.has(postId)) {
         location.replace("./appalachian-trail/" + location.search + location.hash);
       }
     </script>
@@ -26,9 +28,13 @@
         <p>Explore a collection of my favorite personal projects, experiments, art, and more.</p>
       </header>
       <section class="project-grid" aria-label="Projects">
-        <a class="project-card" href="images/elliptic.svg">
+        <a class="project-card malocchio" href="https://malocch.io/">
+          <img class="preview" src="images/malocchio.png" alt="An edition from the Malocchio eye collection">
+          <div class="card-content"><h2>Malocchio (Nazar)</h2><p>A collection of 3,333 generative evil eyes.</p><span class="card-action">Visit the mint ↗</span></div>
+        </a>
+        <a class="project-card" href="./elliptic/">
           <img class="preview" src="images/elliptic.svg" alt="Rotated elliptic curves in an orchid gradient">
-          <div class="card-content"><h2>Elliptic Contours</h2><p>Layer elliptic curves into generative prints with custom inks and gradients.</p><span class="card-action">View artwork ↗</span></div>
+          <div class="card-content"><h2>Elliptic Contours</h2><p>Layer elliptic curves into generative prints with custom inks and gradients.</p><span class="card-action">Open the mint studio ↗</span></div>
         </a>
         <a class="project-card tone-lime" href="https://github.com/cupOJoseph/contour-lab">
               <img class="preview" src="images/contours.svg" alt="White contour lines sweeping across a blue poster">
@@ -42,10 +48,10 @@
               <div class="card-art art-miners" aria-hidden="true"><span>▦</span></div>
               <div class="card-content"><h2>MineMine</h2><p>A browser-first Luanti playtest exploring wallet identity and game currency.</p><span class="card-action">Code ↗</span></div>
             </a>
-        <a class="project-card tone-peach" href="https://cupojoseph.github.io/interstice/">
-              <div class="card-art art-interstice" aria-hidden="true"><span>···</span></div>
-              <div class="card-content"><h2>Interstice</h2><p>Hide and reveal secret messages in the invisible spacing between sentences.</p><span class="card-action">Try it ↗</span></div>
-            </a>
+        <article class="project-card interstice">
+          <img class="preview" src="images/interstice.png" alt="Interstice social artwork">
+          <div class="card-content"><h2><a class="primary" href="https://cupojoseph.github.io/interstice/">Interstice</a></h2><p>Hide and reveal secret messages in the invisible spacing between sentences.</p><div class="card-actions"><span>Try it ↗</span><a class="source" href="https://github.com/cupOJoseph/interstice">GitHub repo ↗</a></div></div>
+        </article>
         <a class="project-card tone-purple" href="https://www.vadistricts.org/">
               <div class="card-art art-district" aria-hidden="true"><span>VA</span></div>
               <div class="card-content"><h2>District Checker</h2><p>Compare Virginia's current and proposed congressional districts by address.</p><span class="card-action">Explore ↗</span></div>
@@ -57,10 +63,6 @@
         <a class="project-card tone-blue" href="https://github.com/cupOJoseph/orbswap">
               <div class="card-art art-orb" aria-hidden="true"><span>◉</span></div>
               <div class="card-content"><h2>Orbswap</h2><p>An experimental automated market maker designed for many tokens in one pool.</p><span class="card-action">Code ↗</span></div>
-            </a>
-        <a class="project-card tone-pink" href="https://github.com/cupOJoseph/nazar">
-              <div class="card-art art-nazar" aria-hidden="true"><span>◉</span></div>
-              <div class="card-content"><h2>Nazar</h2><p>A Python image generator combining layers, patterns, color, and SVG effects.</p><span class="card-action">Code ↗</span></div>
             </a>
       </section>
     </main>

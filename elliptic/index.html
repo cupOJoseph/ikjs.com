@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Elliptic Contours</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="art.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#top"
+        ><span aria-hidden="true">∿</span> Contour Lab</a
+      >
+      <nav><a href="#gallery">Gallery</a><a href="#studio">Studio</a></nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="intro">
+          <small>CONTOUR LAB &nbsp;/&nbsp; GENERATIVE EDITIONS</small>
+          <h1>Elliptic<br /><i>Contours</i></h1>
+          <p>
+            Explore both branches of an elliptic curve. Adjust its equation and mint
+            your composition as an on-chain SVG.
+          </p>
+          <div class="actions">
+            <button class="mint">Mint this curve ↗</button
+            ><a class="secondary" href="#studio">Open studio ↓</a>
+          </div>
+          <div class="network"></div>
+        </div>
+        <figure>
+          <img id="heroArt" alt="Current elliptic curve composition" />
+          <figcaption>
+            <span>Current composition</span><b class="formula"></b>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="gallery">
+        <div class="heading">
+          <h2>Gallery</h2>
+          <div class="tabs">
+            <button id="studies" aria-pressed="true">Studies</button
+            ><button id="shuffles" aria-pressed="false">Shuffles</button
+            ><button id="editions" aria-pressed="false">Minted</button>
+          </div>
+        </div>
+        <div id="cards"></div>
+        <div id="shuffledCards" hidden></div>
+        <button hidden id="more">Load more</button>
+      </section>
+      <section id="studio">
+        <div class="heading">
+          <h2>Curve studio</h2>
+          <button id="random">Shuffle ↻</button>
+        </div>
+        <div class="workbench">
+          <figure>
+            <img id="preview" alt="Live studio preview" />
+            <figcaption>
+              <b class="formula"></b>
+              <span class="exports">
+                <a id="download" download="elliptic-contour.svg">Download SVG ↓</a>
+                <button id="downloadPng" type="button">Download PNG ↓</button>
+              </span>
+            </figcaption>
+          </figure>
+          <form onsubmit="return false">
+            <fieldset>
+              <legend>Geometry</legend>
+              <div id="geometry"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Appearance</legend>
+              <div id="appearance"></div>
+              <fieldset class="line-paints"><legend>Line gradient</legend><div id="paints"></div></fieldset>
+              <div class="colors">
+                <label>Ink <input id="ink" type="color" /></label
+                ><label>Paper <input id="paper" type="color" /></label>
+              </div>
+              <div class="toggles">
+                <label><input type="checkbox" id="mirror" /> Lower branch</label
+                ><label><input type="checkbox" id="axes" /> Show axes</label>
+              </div>
+            </fieldset>
+            <button type="button" class="mint">Mint this curve ↗</button>
+            <div class="network"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <footer>Contour Lab <span>Elliptic Contours</span></footer>
+  </body>
+</html>
