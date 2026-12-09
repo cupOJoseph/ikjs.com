@@ -70,27 +70,27 @@ export const chapters = [
 export const questions = [
   { prompt: 'An empty Saturday appears on your calendar. What happens first?', options: [
     choice('I ease into a familiar morning ritual.', 'hot-coffee', 'iced-latte'),
-    choice('I text a friend and see where the day goes.', 'refresher', 'iced-coffee'),
+    choice('I text a friend and see where the day goes.', 'iced-coffee', 'refresher'),
     choice('I finally start the idea I have been quietly planning.', 'cold-brew', 'matcha'),
-    choice('I find a little treat and make an occasion of it.', 'dunkalatte', 'chai')
+    choice('I find a little treat and make an occasion of it.', 'chai', 'dunkalatte')
   ]},
   { prompt: 'Pick the compliment that means the most to you.', options: [
     choice('“I can always count on you.”', 'hot-coffee', 'cold-brew'),
-    choice('“You make everyone feel welcome.”', 'iced-latte', 'chai'),
+    choice('“You make everyone feel welcome.”', 'chai', 'iced-latte'),
     choice('“I never would have thought of that.”', 'matcha', 'refresher'),
     choice('“You make everything more fun.”', 'refresher', 'dunkalatte')
   ]},
   { prompt: 'You arrive at a party where you know almost nobody. You…', options: [
-    choice('Find one person and have a real conversation.', 'cold-brew', 'matcha'),
+    choice('Find one person and have a real conversation.', 'iced-latte', 'cold-brew'),
     choice('Make the rounds and introduce people to each other.', 'refresher', 'chai'),
-    choice('Help the host with something practical.', 'hot-coffee', 'iced-coffee'),
+    choice('Help the host with something practical.', 'iced-coffee', 'hot-coffee'),
     choice('Admire the details, then find my people.', 'dunkalatte', 'iced-latte')
   ]},
   { prompt: 'A friend describes your energy in one word. Which feels right?', options: [
-    choice('Steady.', 'hot-coffee', 'iced-coffee'),
+    choice('Steady.', 'iced-coffee', 'hot-coffee'),
     choice('Thoughtful.', 'matcha', 'cold-brew'),
     choice('Magnetic.', 'dunkalatte', 'chai'),
-    choice('Electric.', 'refresher', 'iced-coffee')
+    choice('Electric.', 'iced-coffee', 'refresher')
   ]},
   { prompt: 'Your favorite kind of discovery is…', options: [
     choice('A neighborhood place that feels like home.', 'hot-coffee', 'iced-latte'),
@@ -105,14 +105,14 @@ export const questions = [
     choice('The one who makes sure we have a story later.', 'refresher', 'dunkalatte')
   ]},
   { prompt: 'A project lands on your desk with no instructions. First move?', options: [
-    choice('Build a simple plan and start with the essentials.', 'hot-coffee', 'iced-coffee'),
+    choice('Build a simple plan and start with the essentials.', 'iced-coffee', 'hot-coffee'),
     choice('Research it until the interesting pattern emerges.', 'cold-brew', 'matcha'),
-    choice('Talk it through with someone whose mind I trust.', 'iced-latte', 'chai'),
+    choice('Talk it through with someone whose mind I trust.', 'chai', 'iced-latte'),
     choice('Make a bold first draft and refine from there.', 'dunkalatte', 'refresher')
   ]},
   { prompt: 'Your ideal pace on a busy day is…', options: [
     choice('Measured. I like room to think.', 'cold-brew', 'matcha'),
-    choice('Consistent. One good step after another.', 'hot-coffee', 'iced-coffee'),
+    choice('Consistent. One good step after another.', 'iced-coffee', 'hot-coffee'),
     choice('Flexible. I follow the human side of things.', 'iced-latte', 'chai'),
     choice('Fast enough to feel a little thrilling.', 'refresher', 'dunkalatte')
   ]},
@@ -136,13 +136,13 @@ export const questions = [
   ]},
   { prompt: 'Your creative process looks most like…', options: [
     choice('A dependable routine that gives ideas room.', 'hot-coffee', 'cold-brew'),
-    choice('Collecting fragments until they connect.', 'matcha', 'chai'),
+    choice('Collecting fragments until they connect.', 'chai', 'matcha'),
     choice('Talking, laughing, and making it together.', 'iced-latte', 'refresher'),
     choice('Going all in on a vivid vision.', 'dunkalatte', 'iced-coffee')
   ]},
   { prompt: 'A friend needs cheering up. What do you do?', options: [
     choice('Show up with something practical and stay a while.', 'hot-coffee', 'iced-latte'),
-    choice('Listen closely before I say much.', 'cold-brew', 'matcha'),
+    choice('Listen closely before I say much.', 'iced-latte', 'cold-brew'),
     choice('Plan a small outing to get us moving.', 'iced-coffee', 'refresher'),
     choice('Tell the story that always makes them laugh.', 'chai', 'dunkalatte')
   ]},
@@ -172,7 +172,7 @@ export const questions = [
   ]},
   { prompt: 'What do people come to you for most often?', options: [
     choice('A grounded answer.', 'hot-coffee', 'cold-brew'),
-    choice('A safe place to land.', 'iced-latte', 'chai'),
+    choice('A safe place to land.', 'chai', 'iced-latte'),
     choice('A fresh idea.', 'matcha', 'refresher'),
     choice('A confidence boost.', 'dunkalatte', 'iced-coffee')
   ]},
@@ -207,7 +207,7 @@ export const questions = [
     choice('Delight.', 'dunkalatte', 'chai')
   ]},
   { prompt: 'Last one. What should your drink say about you?', options: [
-    choice('I know what I love.', 'hot-coffee', 'iced-coffee'),
+    choice('I know what I love.', 'iced-coffee', 'hot-coffee'),
     choice('There is more to me than you first notice.', 'cold-brew', 'matcha'),
     choice('Come sit with me.', 'iced-latte', 'chai'),
     choice('Today could be a good story.', 'refresher', 'dunkalatte')
