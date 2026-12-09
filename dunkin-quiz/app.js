@@ -1,6 +1,6 @@
-import { chapters, drinks, questions, scoreQuiz } from './quiz-data.mjs?v=2';
+import { chapters, drinks, questions, scoreQuiz } from './quiz-data.mjs?v=3';
 
-const storageKey = 'ikjs-dunkin-quiz-v1';
+const storageKey = 'ikjs-dunkin-quiz-v2';
 const $ = selector => document.querySelector(selector);
 const screens = ['intro', 'quiz', 'result'];
 const answerLetters = ['A', 'B', 'C', 'D'];

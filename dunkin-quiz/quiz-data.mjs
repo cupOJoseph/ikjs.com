@@ -86,6 +86,18 @@ export const questions = [
     choice('Help the host with something practical.', 'iced-coffee', 'hot-coffee'),
     choice('Admire the details, then find my people.', 'dunkalatte', 'iced-latte')
   ]},
+  { prompt: 'Your last relationship ended because…', options: [
+    choice('I self-sabotaged the second it got real.', 'matcha', 'cold-brew'),
+    choice('My ex was crazy. The group chat has receipts.', 'chai', 'dunkalatte'),
+    choice('We were better as best friends.', 'iced-latte', 'hot-coffee'),
+    choice('I booked a one-way ticket instead of having the conversation.', 'refresher', 'iced-coffee')
+  ]},
+  { prompt: 'Your significant other gets turned into a rat. What do you do?', options: [
+    choice('Make them a cute enclosure and learn rat care overnight.', 'iced-latte', 'matcha'),
+    choice('Break up emotionally, but still bring them snacks.', 'cold-brew', 'iced-coffee'),
+    choice('Eek! A rat! I am on the nearest chair.', 'refresher', 'hot-coffee'),
+    choice('Get them a tiny outfit and make us a joint account.', 'dunkalatte', 'chai')
+  ]},
   { prompt: 'A friend describes your energy in one word. Which feels right?', options: [
     choice('Steady.', 'iced-coffee', 'hot-coffee'),
     choice('Thoughtful.', 'matcha', 'cold-brew'),
@@ -175,18 +187,6 @@ export const questions = [
     choice('A safe place to land.', 'chai', 'iced-latte'),
     choice('A fresh idea.', 'matcha', 'refresher'),
     choice('A confidence boost.', 'dunkalatte', 'iced-coffee')
-  ]},
-  { prompt: 'Your last relationship ended because…', options: [
-    choice('I self-sabotaged the second it got real.', 'matcha', 'cold-brew'),
-    choice('My ex was crazy. The group chat has receipts.', 'chai', 'dunkalatte'),
-    choice('We were better as best friends.', 'iced-latte', 'hot-coffee'),
-    choice('I booked a one-way ticket instead of having the conversation.', 'refresher', 'iced-coffee')
-  ]},
-  { prompt: 'Your significant other gets turned into a rat. What do you do?', options: [
-    choice('Make them a cute enclosure and learn rat care overnight.', 'iced-latte', 'matcha'),
-    choice('Break up emotionally, but still bring them snacks.', 'cold-brew', 'iced-coffee'),
-    choice('Eek! A rat! I am on the nearest chair.', 'refresher', 'hot-coffee'),
-    choice('Get them a tiny outfit and make us a joint account.', 'dunkalatte', 'chai')
   ]},
   { prompt: 'A perfect small moment is…', options: [
     choice('The first quiet hour of the day.', 'hot-coffee', 'cold-brew'),
