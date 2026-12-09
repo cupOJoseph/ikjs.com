@@ -41,7 +41,6 @@ function showScreen(id) {
 function renderQuestion(shouldFocus = true) {
   const chapter = Math.floor(step / 6);
   const question = questions[step];
-  $('#chapter-label').textContent = chapters[chapter].name;
   $('#chapter-index').textContent = String(chapter + 1).padStart(2, '0');
   $('#chapter-line').textContent = chapters[chapter].line;
   $('#question-counter').textContent = `${String(step + 1).padStart(2, '0')} / ${questions.length}`;
@@ -122,7 +121,6 @@ function renderBlend(values, isShared) {
 function showResult(drink, blend = null) {
   const isShared = blend === null;
   const displayBlend = blend ?? drink.traits.map(value => (value + 1) * 50);
-  $('#result-label').textContent = drink.label;
   $('#drink-name').textContent = drink.name.toUpperCase();
   $('#result-lead').textContent = drink.lead;
   $('#result-description').textContent = drink.description;
