@@ -5,6 +5,8 @@ import { drinks, questions, scoreQuiz } from './quiz-data.mjs';
 test('the complete quiz has distinct questions and valid answer mappings', () => {
   assert.equal(questions.length, 26);
   assert.equal(new Set(questions.map(question => question.prompt)).size, 26);
+  assert.match(questions[3].prompt, /last relationship/);
+  assert.match(questions[4].prompt, /turned into a rat/);
   assert.equal(drinks.length, 8);
   const ids = new Set(drinks.map(drink => drink.id));
   for (const question of questions) {
