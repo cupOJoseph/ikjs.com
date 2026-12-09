@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { drinks, questions, scoreQuiz } from './quiz-data.mjs';
 
 test('the complete quiz has distinct questions and valid answer mappings', () => {
-  assert.equal(questions.length, 24);
-  assert.equal(new Set(questions.map(question => question.prompt)).size, 24);
+  assert.equal(questions.length, 26);
+  assert.equal(new Set(questions.map(question => question.prompt)).size, 26);
   assert.equal(drinks.length, 8);
   const ids = new Set(drinks.map(drink => drink.id));
   for (const question of questions) {
@@ -36,6 +36,6 @@ test('all eight results are reachable through coherent answer choices', () => {
 
 test('incomplete or out-of-range answers cannot be scored', () => {
   assert.throws(() => scoreQuiz([]));
-  assert.throws(() => scoreQuiz(Array(24).fill(null)));
-  assert.throws(() => scoreQuiz(Array(24).fill(4)));
+  assert.throws(() => scoreQuiz(Array(26).fill(null)));
+  assert.throws(() => scoreQuiz(Array(26).fill(4)));
 });

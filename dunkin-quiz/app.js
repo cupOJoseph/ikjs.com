@@ -1,4 +1,4 @@
-import { chapters, drinks, questions, scoreQuiz } from './quiz-data.mjs';
+import { chapters, drinks, questions, scoreQuiz } from './quiz-data.mjs?v=2';
 
 const storageKey = 'ikjs-dunkin-quiz-v1';
 const $ = selector => document.querySelector(selector);
@@ -39,7 +39,7 @@ function showScreen(id) {
 }
 
 function renderQuestion(shouldFocus = true) {
-  const chapter = Math.floor(step / 6);
+  const chapter = Math.min(chapters.length - 1, Math.floor(step / 6));
   const question = questions[step];
   $('#chapter-index').textContent = String(chapter + 1).padStart(2, '0');
   $('#chapter-line').textContent = chapters[chapter].line;
