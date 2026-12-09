@@ -52,20 +52,37 @@ function renderQuestion(shouldFocus = true) {
   const answersNode = $('#answers');
   answersNode.replaceChildren();
 
+  const selectAnswer = index => {
+    answers[step] = index;
+    answersNode.querySelectorAll('.answer-option').forEach((item, itemIndex) => {
+      item.setAttribute('aria-checked', String(itemIndex === index));
+      item.tabIndex = itemIndex === index ? 0 : -1;
+    });
+    $('#next-button').disabled = false;
+    saveProgress();
+  };
+
   question.options.forEach((option, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'answer-option';
-    button.setAttribute('aria-pressed', String(answers[step] === index));
+    button.setAttribute('role', 'radio');
+    button.setAttribute('aria-checked', String(answers[step] === index));
+    button.tabIndex = answers[step] === index || (answers[step] === null && index === 0) ? 0 : -1;
     button.innerHTML = `<span class="answer-letter">${answerLetters[index]}</span><span class="answer-text"></span><span class="answer-check" aria-hidden="true">●</span>`;
     button.querySelector('.answer-text').textContent = option.text;
     button.addEventListener('click', () => {
-      answers[step] = index;
-      answersNode.querySelectorAll('.answer-option').forEach((item, itemIndex) => {
-        item.setAttribute('aria-pressed', String(itemIndex === index));
-      });
-      $('#next-button').disabled = false;
-      saveProgress();
+      selectAnswer(index);
+      advance();
+    });
+    button.addEventListener('keydown', event => {
+      const direction = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 :
+        ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 0;
+      if (!direction) return;
+      event.preventDefault();
+      const nextIndex = (index + direction + question.options.length) % question.options.length;
+      selectAnswer(nextIndex);
+      answersNode.children[nextIndex].focus();
     });
     answersNode.append(button);
   });
@@ -136,7 +153,7 @@ $('#back-button').addEventListener('click', () => {
   renderQuestion();
 });
 
-$('#next-button').addEventListener('click', () => {
+function advance() {
   if (answers[step] === null) return;
   if (step < questions.length - 1) {
     step += 1;
@@ -147,7 +164,9 @@ $('#next-button').addEventListener('click', () => {
     saveProgress();
     showResult(drink, blend);
   }
-});
+}
+
+$('#next-button').addEventListener('click', advance);
 
 $('#share-button').addEventListener('click', async () => {
   try {
