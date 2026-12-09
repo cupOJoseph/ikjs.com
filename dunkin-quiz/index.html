@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ff671f">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="A playful, 24-question personality quiz to find your Dunkin' drink match.">
+    <meta property="og:title" content="Which Dunkin' drink are you?">
+    <meta property="og:description" content="Twenty-four questions. Eight drinks. One very specific vibe.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ikjs.com/dunkin-quiz/">
+    <title>Which Dunkin' drink are you?</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <main id="main-content">
+        <section id="intro" class="screen intro-screen" aria-labelledby="intro-title">
+          <div class="intro-copy">
+            <h1 id="intro-title">Which <em>Dunkin’</em><br>drink are you?</h1>
+            <p class="intro-description">Answer 24 questions about your habits, instincts, and little joys. Find the Dunkin’ drink that feels like you.</p>
+            <button id="start-button" class="button button-primary" type="button">Take the quiz</button>
+            <p class="time-note">24 questions · about 5 minutes</p>
+          </div>
+          <div class="intro-art" aria-hidden="true">
+            <div class="cup-figure hero-cup">
+              <span class="cup-straw"></span><span class="cup-lid"></span>
+              <span class="cup-body"><span class="cup-ice ice-one"></span><span class="cup-ice ice-two"></span><span class="cup-ice ice-three"></span><span class="cup-label"></span></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="quiz" class="screen quiz-screen" aria-labelledby="question-title" hidden>
+          <div class="quiz-meta">
+            <div class="meta-top"><span id="question-counter">01 / 24</span></div>
+            <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><span id="progress-fill"></span></div>
+          </div>
+          <div class="quiz-layout">
+            <aside class="chapter-panel" aria-hidden="true"><span class="chapter-index" id="chapter-index">01</span><p id="chapter-line">The way you enter a room</p><span class="panel-spark">✳</span></aside>
+            <div class="question-panel">
+              <h2 id="question-title" tabindex="-1"></h2>
+              <div id="answers" class="answers" role="radiogroup" aria-labelledby="question-title"></div>
+              <div class="quiz-actions">
+                <button id="back-button" class="button button-text" type="button">Back</button>
+                <button id="next-button" class="button button-primary" type="button" disabled>Next question</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="result" class="screen result-screen" aria-labelledby="result-title" hidden>
+          <div class="result-layout">
+            <div class="result-copy">
+              <h2 id="result-title" tabindex="-1">YOUR DRINK IS <span id="drink-name"></span></h2>
+              <p id="result-lead" class="result-lead"></p>
+              <p id="result-description" class="result-description"></p>
+              <div class="result-actions">
+                <button id="share-button" class="button button-primary" type="button">Copy result link</button>
+                <button id="retake-button" class="button button-outline" type="button">Take it again</button>
+              </div>
+              <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
+            </div>
+            <div class="result-visual">
+              <div class="cup-figure result-cup" aria-hidden="true"><span class="cup-straw"></span><span class="cup-lid"></span><span class="cup-body"><span class="cup-ice ice-one"></span><span class="cup-ice ice-two"></span><span class="cup-ice ice-three"></span><span class="cup-label"></span></span></div>
+              <p id="result-detail"></p>
+            </div>
+          </div>
+          <div class="blend-section"><div class="blend-heading"><h3>YOUR BLEND</h3><p>A little read on how you answered.</p></div><div id="blend-bars" class="blend-bars"></div></div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>Independent fan quiz by <a href="/">IKJS</a>.</span><span>Drinks inspired by the <a href="https://www.dunkindonuts.com/menu/" target="_blank" rel="noopener noreferrer">Dunkin’ menu</a>.</span></footer>
+    </div>
+  </body>
+</html>
