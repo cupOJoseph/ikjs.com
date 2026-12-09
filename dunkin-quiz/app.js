@@ -51,44 +51,22 @@ function renderQuestion(shouldFocus = true) {
   const answersNode = $('#answers');
   answersNode.replaceChildren();
 
-  const selectAnswer = index => {
-    answers[step] = index;
-    answersNode.querySelectorAll('.answer-option').forEach((item, itemIndex) => {
-      item.setAttribute('aria-checked', String(itemIndex === index));
-      item.tabIndex = itemIndex === index ? 0 : -1;
-    });
-    $('#next-button').disabled = false;
-    saveProgress();
-  };
-
   question.options.forEach((option, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'answer-option';
-    button.setAttribute('role', 'radio');
-    button.setAttribute('aria-checked', String(answers[step] === index));
-    button.tabIndex = answers[step] === index || (answers[step] === null && index === 0) ? 0 : -1;
+    button.dataset.selected = String(answers[step] === index);
     button.innerHTML = `<span class="answer-letter">${answerLetters[index]}</span><span class="answer-text"></span><span class="answer-check" aria-hidden="true">●</span>`;
     button.querySelector('.answer-text').textContent = option.text;
     button.addEventListener('click', () => {
-      selectAnswer(index);
+      answers[step] = index;
+      saveProgress();
       advance();
-    });
-    button.addEventListener('keydown', event => {
-      const direction = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 :
-        ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 0;
-      if (!direction) return;
-      event.preventDefault();
-      const nextIndex = (index + direction + question.options.length) % question.options.length;
-      selectAnswer(nextIndex);
-      answersNode.children[nextIndex].focus();
     });
     answersNode.append(button);
   });
 
   $('#back-button').disabled = step === 0;
-  $('#next-button').disabled = answers[step] === null;
-  $('#next-button').textContent = step === questions.length - 1 ? 'See my result' : 'Next question';
   if (shouldFocus) $('#question-title').focus({ preventScroll: true });
 }
 
@@ -163,8 +141,6 @@ function advance() {
     showResult(drink, blend);
   }
 }
-
-$('#next-button').addEventListener('click', advance);
 
 $('#share-button').addEventListener('click', async () => {
   try {
