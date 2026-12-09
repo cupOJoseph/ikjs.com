@@ -68,6 +68,7 @@ function renderQuestion(shouldFocus = true) {
 
   $('#back-button').disabled = step === 0;
   if (shouldFocus) $('#question-title').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function renderBlend(values, isShared) {
