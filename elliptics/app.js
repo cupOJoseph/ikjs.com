@@ -16,7 +16,6 @@ const encode = (s) =>
     .join("");
 const uri = (svg) =>
   "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-const valid = (s) => 4 * s.a ** 3 + 27 * s.b ** 2 !== 0;
 function formula(s) {
   const term = (n, suffix) =>
     n === 0
@@ -156,23 +155,13 @@ for (const k of controlKeys)
     update();
   };
 $("random").onclick = () => {
-  const pick = (n) => Math.floor(Math.random() * n);
-
+  const draw = (_, n) => Math.floor(Math.random() * n);
+  let next;
   do {
-    style.a = pick(17) - 8;
-    style.b = pick(17) - 8;
-  } while (!valid(style));
-  const palettes = presets.map(fromPreset).filter(
-    (s) => !s.axes && s.ink !== style.ink && s.paper !== style.paper
-  );
-  const palette = palettes[pick(palettes.length)];
-  style.ink = palette.ink;
-  style.paper = palette.paper;
-  style.gradient = pick(gradients.length + 1);
-  style.layers = pick(3) === 0 ? 1 + pick(3) : 4 + pick(33);
-  style.twist = 1 + pick(59);
-  style.mirror = true;
-  style.startAngle = pick(360);
+    next = generateStyle(draw);
+  } while (next.paper === style.paper);
+  style = next;
+  style.axes = false;
   update();
   addShuffle({ ...style });
 };

@@ -139,3 +139,21 @@ function render(s) {
     "</g></svg>"
   );
 }
+
+const valid = (s) => 4 * s.a ** 3 + 27 * s.b ** 2 !== 0;
+// Trait numbers match Elliptics.artwork. Shuffle supplies fresh draws.
+function generateStyle(draw) {
+  const a = draw(0, 17) - 8;
+  let b = draw(1, 17) - 8;
+  if (!valid({ a, b })) b = b === 8 ? -8 : b + 1;
+  const layers = draw(2, 100) < 33 ? 1 + draw(9, 3) : 4 + draw(9, 33);
+  const palettes = [
+    ["#263dbc", "#eaece0"], ["#a53937", "#f6dfcf"], ["#191919", "#ffffff"],
+    ["#cfdda5", "#213c32"], ["#613e89", "#ede0f2"], ["#075b84", "#e8f2df"],
+  ];
+  const [ink, paper] = palettes[draw(6, palettes.length)];
+  return {
+    a, b, layers, twist: 1 + draw(3, 59), width: 1 + draw(4, 3),
+    mirror: true, ink, paper, gradient: draw(7, gradients.length + 1), startAngle: draw(8, 360),
+  };
+}
