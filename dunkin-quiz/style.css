@@ -82,7 +82,7 @@ h1 em { font-style: normal; color: var(--orange); }
 .result-layout { max-width: 1300px; margin: auto; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: clamp(40px, 6vw, 100px); }
 .result-copy { padding: 25px 0 0; }
 .result-copy h2 { max-width: 850px; margin-bottom: 24px; font-size: clamp(3rem, 5vw, 6rem); line-height: .93; letter-spacing: -.065em; word-spacing: .08em; font-weight: 900; }
-.result-copy h2 span { display: block; color: var(--orange); }
+.result-copy h2 span { display: block; color: var(--orange); font-size: .72em; line-height: 1; overflow-wrap: anywhere; }
 .result-lead { max-width: 620px; margin-bottom: 17px; font-size: clamp(1.35rem, 2vw, 2rem); line-height: 1.15; letter-spacing: -.04em; font-weight: 800; }
 .result-description { max-width: 620px; margin-bottom: 34px; font-size: 1.08rem; line-height: 1.58; }
 .result-actions { display: flex; flex-wrap: wrap; gap: 12px; }
