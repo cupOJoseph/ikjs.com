@@ -1,7 +1,9 @@
-// Each answer favors one drink and gives a smaller nudge to a second.
+import { ordersByArchetype } from './drink-orders.mjs';
+
+// Each answer favors one drink family and gives a smaller nudge to a second.
 const choice = (text, first, second) => ({ text, first, second });
 
-export const drinks = [
+const archetypes = [
   {
     id: 'hot-coffee', name: 'Original Blend Coffee', label: 'THE ANCHOR',
     lead: 'You make ordinary moments feel dependable.',
@@ -59,6 +61,15 @@ export const drinks = [
     traits: [1, 1, -1, 1], color: '#b87559', ink: '#4d2b1b'
   }
 ];
+
+export const drinks = archetypes.flatMap(archetype =>
+  ordersByArchetype[archetype.id].map((order, index) => ({
+    ...archetype,
+    id: index === 0 ? archetype.id : `${archetype.id}-${index + 1}`,
+    name: order.name,
+    detail: order.detail
+  }))
+);
 
 export const chapters = [
   { name: 'FIRST IMPRESSIONS', line: 'The way you enter a room' },
@@ -226,7 +237,7 @@ export const questions = [
   ]}
 ];
 
-const byId = new Map(drinks.map(drink => [drink.id, drink]));
+const byId = new Map(archetypes.map(drink => [drink.id, drink]));
 
 export function scoreQuiz(answers) {
   if (!Array.isArray(answers) || answers.length !== questions.length ||
@@ -234,7 +245,7 @@ export function scoreQuiz(answers) {
     throw new Error('Every question needs one answer.');
   }
 
-  const scores = Object.fromEntries(drinks.map(drink => [drink.id, 0]));
+  const scores = Object.fromEntries(archetypes.map(drink => [drink.id, 0]));
   const blend = [0, 0, 0, 0];
   answers.forEach((answer, index) => {
     const { first, second } = questions[index].options[answer];
@@ -248,7 +259,12 @@ export function scoreQuiz(answers) {
   });
 
   // The same answers always produce the same result, including ties.
-  const winner = drinks.reduce((best, drink) =>
-    scores[drink.id] > scores[best.id] ? drink : best, drinks[0]);
-  return { drink: winner, scores, blend: blend.map(value => Math.round((value / (answers.length * 4) + 1) * 50)) };
+  const winner = archetypes.reduce((best, drink) =>
+    scores[drink.id] > scores[best.id] ? drink : best, archetypes[0]);
+  // The full answer pattern picks the exact order within its drink family.
+  const fingerprint = answers.reduce((value, answer, index) =>
+    (value + (answer + 1) * ((index * 7 + 3) % 12 + 1)) % ordersByArchetype[winner.id].length, 0);
+  const drink = drinks.find(item => item.id ===
+    (fingerprint === 0 ? winner.id : `${winner.id}-${fingerprint + 1}`));
+  return { drink, scores, blend: blend.map(value => Math.round((value / (answers.length * 4) + 1) * 50)) };
 }
