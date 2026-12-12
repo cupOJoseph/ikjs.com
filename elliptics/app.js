@@ -171,6 +171,7 @@ $("random").onclick = () => {
   style.gradient = pick(gradients.length + 1);
   style.layers = pick(3) === 0 ? 1 + pick(3) : 4 + pick(33);
   style.twist = 1 + pick(59);
+  style.mirror = true;
   style.startAngle = pick(360);
   update();
   addShuffle({ ...style });
