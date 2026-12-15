@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Elliptics</title>
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="art.js?v=33"></script>
-    <script defer src="app.js?v=33"></script>
+    <link rel="stylesheet" href="style.css?v=34" />
+    <script defer src="art.js?v=34"></script>
+    <script defer src="app.js?v=34"></script>
   </head>
   <body>
     <main id="top">
@@ -15,15 +15,16 @@
           <h1><i>Elliptics</i></h1>
           <p>Is this the end of Elliptic Curve encryption? Not today. A collection of 256 randomly generated Elliptic Curves art pieces.</p>
           <div class="actions">
-            <button class="mint">Mint this curve ↗</button
+            <button class="mint" disabled>Minting opens soon</button
             ><a class="secondary" href="#studio">Open studio ↓</a>
           </div>
-          <div class="network"></div>
+          <div class="network" role="status"></div>
+          <div class="mint-note">Each mint gets the next numbered artwork. Studio edits only affect downloads.</div>
         </div>
         <figure>
-          <img id="heroArt" alt="Current elliptic curve composition" />
+          <img id="heroArt" alt="Elliptic curve studio preview" />
           <figcaption>
-            <span>Current composition</span><b class="formula"></b>
+            <span>Studio preview</span><b class="formula"></b>
           </figcaption>
         </figure>
       </section>
@@ -61,8 +62,9 @@
                 ><label><input type="checkbox" id="axes" /> Show axes</label>
               </div>
             </fieldset>
-            <button type="button" class="mint">Mint this curve ↗</button>
+            <button type="button" class="mint" disabled>Minting opens soon</button>
             <div class="network"></div>
+            <div class="mint-note">Each mint gets the next numbered artwork. Studio edits only affect downloads.</div>
           </form>
         </div>
       </section>

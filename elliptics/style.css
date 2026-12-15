@@ -109,6 +109,13 @@ button,
 }
 .actions {
   gap: 10px;
+  flex-wrap: wrap;
+}
+.mint-note {
+  max-width: 370px;
+  font-size: 14px;
+  margin-top: 6px;
+  color: #495449;
 }
 figure {
   margin: 0;
@@ -252,12 +259,16 @@ input[type="color"] {
 }
 button:disabled {
   opacity: 0.6;
-  cursor: wait;
+  cursor: default;
 }
 #more {
   margin-top: 18px;
 }
 @media (max-width: 760px) {
+  .heading {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
   .hero,
   .workbench {
     grid-template-columns: 1fr;

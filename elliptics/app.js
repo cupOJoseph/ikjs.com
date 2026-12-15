@@ -8,12 +8,15 @@ let style = fromPreset(presets[0]),
 const mintButtons = [...document.querySelectorAll(".mint")];
 const word = (n) =>
   BigInt.asUintN(256, BigInt(n)).toString(16).padStart(64, "0");
-const encode = (s) =>
-  keys
-    .map((k) =>
-      word(["ink", "paper"].includes(k) ? parseInt(s[k].slice(1), 16) : s[k]),
-    )
-    .join("");
+// Elliptics.sol assigns editions in order. Studio settings never enter calldata.
+const selectors = {
+  mint: "0x1249c58b",       // mint()
+  artwork: "0x54682d72",    // artwork(uint256)
+  price: "0x6817c76c",      // mintPrice()
+  minted: "0xa2309ff8",     // totalMinted()
+  cap: "0x32cb6b0c",        // MAX_SUPPLY()
+};
+const supply = 256;
 const uri = (svg) =>
   "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 function formula(s) {
@@ -25,7 +28,8 @@ function formula(s) {
         suffix;
   return "y² = x³" + term(s.a, "x") + term(s.b, "");
 }
-let mintPrice;
+let mintPrice, totalMinted;
+let checking = false;
 function priceLabel() {
   if (mintPrice === undefined) return "checking price…";
   if (mintPrice === 0n) return "free mint + gas";
@@ -96,27 +100,25 @@ function update() {
     else input.value = style[k];
     if ($(k + "Value")) $(k + "Value").value = style[k];
   }
-  mintButtons.forEach((el) => {
-    el.disabled = !config?.address || busy || !valid(style);
-    el.textContent = busy
-      ? "Mint pending…"
-      : config?.local
-        ? "Mint local edition ↗"
-        : config?.address ? "Mint this curve ↗" : "Minting opens soon";
-  });
-  document
-    .querySelectorAll(".network")
-    .forEach(
-      (el) =>
-        (el.textContent = !valid(style)
-          ? "Singular curve. Adjust a or b to mint."
-          : config?.local
-            ? "Local test chain · " + priceLabel()
-            : config?.address
-              ? (config.chainId === "0x1" ? "Ethereum mainnet" : "Chain " + parseInt(config.chainId, 16)) + " · " + priceLabel()
-              : config?.chainId === "0x1" ? "Ethereum mainnet · awaiting collection deployment"
-              : "Explore the studio and export your art while public minting is being set up."),
-    );
+  updateMint();
+}
+function updateMint() {
+  const soldOut = totalMinted === supply;
+  let label = "Minting opens soon";
+  let status = "Ethereum mainnet · awaiting collection deployment";
+  if (config?.address) {
+    label = busy ? "Mint pending…" : soldOut ? "Sold out" : checking ? "Checking mint…"
+      : mintPrice === undefined ? "Retry mint info" : "Mint next edition ↗";
+    const network = config.local ? "Local test chain" : "Ethereum mainnet";
+    const count = totalMinted === undefined ? "" : " · " + totalMinted + " of " + supply + " minted";
+    status = network + count;
+    if (!soldOut) status += " · " + (mintPrice === undefined && !checking ? "Mint info unavailable" : priceLabel());
+  }
+  for (const button of mintButtons) {
+    button.disabled = !config?.address || checking || busy || soldOut;
+    button.textContent = label;
+  }
+  document.querySelectorAll(".network").forEach((el) => (el.textContent = status));
 }
 for (const [k, label, min, max, group] of [
   ["a", "Coefficient a", -8, 8, "geometry"],
@@ -218,6 +220,44 @@ async function rpc(method, params) {
 }
 const call = (data) =>
   rpc("eth_call", [{ to: config.address, data }, "latest"]);
+async function readSupply() {
+  const count = BigInt(await call(selectors.minted));
+  if (count > BigInt(supply)) throw Error("Unexpected collection size.");
+  return Number(count);
+}
+async function refreshMint() {
+  checking = true;
+  updateMint();
+  try {
+    const [chain, cap, price, count] = await Promise.all([
+      rpc("eth_chainId", []), call(selectors.cap), call(selectors.price), readSupply(),
+    ]);
+    if (BigInt(chain) !== BigInt(config.chainId) || BigInt(cap) !== BigInt(supply))
+      throw Error("Collection or network mismatch.");
+    mintPrice = BigInt(price);
+    totalMinted = count;
+  } catch (error) {
+    mintPrice = undefined;
+    throw error;
+  } finally {
+    checking = false;
+    updateMint();
+  }
+}
+async function artwork(id) {
+  const raw = await call(selectors.artwork + word(id));
+  // Eight static Style fields, then gradient and startAngle. Axes are studio-only.
+  if (!/^0x[0-9a-f]{640}$/i.test(raw)) throw Error("Unexpected artwork data.");
+  const v = raw.slice(2).match(/.{64}/g).map((x) => BigInt("0x" + x));
+  return {
+    a: Number(BigInt.asIntN(8, v[0])), b: Number(BigInt.asIntN(8, v[1])),
+    layers: Number(v[2]), twist: Number(v[3]), width: Number(v[4]),
+    mirror: v[5] !== 0n, axes: false,
+    ink: "#" + v[6].toString(16).padStart(6, "0"),
+    paper: "#" + v[7].toString(16).padStart(6, "0"),
+    gradient: Number(v[8]), startAngle: Number(v[9]),
+  };
+}
 async function gallery(next, append = false) {
   tab = next;
   const version = ++generation;
@@ -237,30 +277,17 @@ async function gallery(next, append = false) {
     return;
   }
   try {
-    let id = append ? cursor : Number(BigInt(await call("0xa2309ff8")));
-    if (id === 0 && version === generation)
+    let id = append ? cursor : await readSupply();
+    if (version !== generation) return;
+    if (!append) {
+      totalMinted = id;
+      updateMint();
+    }
+    if (id === 0)
       $("cards").textContent = "No editions yet. Mint the first curve.";
     for (let i = 0; id > 0 && i < 12; i++, id--) {
-      const raw = await call("0xb2c60dc9" + word(id));
+      const s = await artwork(id);
       if (version !== generation) return;
-      const values = raw
-        .slice(2)
-        .match(/.{64}/g)
-        .map((x) => BigInt("0x" + x));
-      const s = Object.fromEntries(
-        keys.map((k, j) => [
-          k,
-          j < 2
-            ? Number(BigInt.asIntN(8, values[j]))
-            : j < 5
-              ? Number(values[j])
-              : j < 7
-                ? !!values[j]
-                : "#" + values[j].toString(16).padStart(6, "0"),
-        ]),
-      );
-      s.startAngle = Number(values[10] || 0n);
-      s.gradient = Number(values[9] || 0n);
       $("cards").append(card("Edition #" + id, s));
     }
     if (version === generation) {
@@ -276,19 +303,19 @@ $("studies").onclick = () => gallery("studies");
 $("editions").onclick = () => gallery("editions");
 $("more").onclick = () => gallery("editions", true);
 async function mint() {
-  if (!config?.address)
-    return message(
-      "Preview mode. Run npm start in elliptic to mint on the local chain.",
-    );
-  if (busy || !valid(style)) return;
-  busy = true;
-  update();
+  if (!config?.address || busy || checking || totalMinted === supply) return;
+  const previousPrice = mintPrice;
   try {
-    const data = style.startAngle ? "0x17cdd53b" + encode(style) + word(style.gradient) + word(style.startAngle)
-      : style.gradient ? "0x0bd29e57" + encode(style) + word(style.gradient) : "0x716988f1" + encode(style);
-    const previousPrice = mintPrice;
-    mintPrice = BigInt(await call("0x6817c76c"));
-    if (previousPrice !== mintPrice) return message("Mint price updated. Review the price and click mint again.");
+    await refreshMint();
+  } catch (err) {
+    return message("Unable to verify mint details. " + err.message);
+  }
+  if (totalMinted === supply || previousPrice === undefined) return;
+  if (previousPrice !== mintPrice) return message("Mint price updated. Review the price and click mint again.");
+  busy = true;
+  updateMint();
+  try {
+    const data = selectors.mint;
     const value = "0x" + mintPrice.toString(16);
     let hash;
     if (config.local) {
@@ -303,14 +330,15 @@ async function mint() {
       const wallet = window.ethereum;
       if (!wallet) throw Error("Open this page in an Ethereum wallet browser.");
       const [from] = await wallet.request({ method: "eth_requestAccounts" });
-      if (
-        BigInt(await wallet.request({ method: "eth_chainId" })) !==
-        BigInt(config.chainId)
-      )
+      const onNetwork = async () =>
+        BigInt(await wallet.request({ method: "eth_chainId" })) === BigInt(config.chainId);
+      if (!(await onNetwork())) {
         await wallet.request({
           method: "wallet_switchEthereumChain",
           params: [{ chainId: config.chainId }],
         });
+        if (!(await onNetwork())) throw Error("Switch your wallet to Ethereum mainnet.");
+      }
       hash = await wallet.request({
         method: "eth_sendTransaction",
         params: [{ from, to: config.address, data, value }],
@@ -332,22 +360,24 @@ async function mint() {
     message(err.message);
   } finally {
     busy = false;
-    update();
+    updateMint();
   }
 }
 mintButtons.forEach((btn) => (btn.onclick = mint));
 gallery("studies");
 update();
 if (location.protocol !== "file:")
-  fetch("config.json")
-    .then((r) => (r.ok ? r.json() : null))
+  fetch("config.json", { cache: "no-store" })
+    .then((r) => {
+      if (!r.ok) throw Error("Collection configuration unavailable.");
+      return r.json();
+    })
     .then(async (c) => {
+      if (c.address && (!/^0x[0-9a-f]{40}$/i.test(c.address) || BigInt(c.address) === 0n ||
+          (!c.local && c.chainId !== "0x1"))) throw Error("Invalid collection configuration.");
       config = c;
-      if (config?.address) {
-        try { mintPrice = BigInt(await call("0x6817c76c")); }
-        catch { message("Mint price unavailable. Click mint to retry."); }
-      }
-      update();
+      if (config.address) await refreshMint();
+      else updateMint();
       if (tab === "editions") gallery(tab);
     })
-    .catch(() => {});
+    .catch((err) => message(err.message));

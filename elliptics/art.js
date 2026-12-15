@@ -1,4 +1,4 @@
-// Browser equivalent of EllipticContours.renderSVG.
+// Matches Elliptics.renderRotatedSVG. Axes are a studio-only overlay.
 const presets = [
   ["Ultramarine", -5, 5, 30, 13, 1, true, false, "#263dbc", "#eaece0"],
   ["Carmine orbit", -3, 1, 22, 17, 2, true, false, "#a53937", "#f6dfcf"],
