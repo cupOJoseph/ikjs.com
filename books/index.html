@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Joseph Schiarizzi's reading list, organized by year and updated from its open source Markdown file.">
+  <title>Books — Joseph Schiarizzi</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back" href="../">← IKJS</a>
+    <a class="source" href="https://github.com/cupOJoseph/my-reading-list/blob/master/README.md">View the Markdown ↗</a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Joseph Schiarizzi's bookshelf</p>
+        <h1 id="page-title">A life in <em>books.</em></h1>
+        <p class="intro">A few favorites, and everything I've finished reading by year. This page follows my open source reading list.</p>
+        <p class="status" id="status" role="status">Loading the reading list…</p>
+      </div>
+      <div class="hero-books" aria-label="Covers of Dune, Happy City, Walden, and Money">
+        <img src="covers/dune.jpg" alt="Dune cover">
+        <img src="covers/happy-city.jpg" alt="Happy City cover">
+        <img src="covers/walden.jpg" alt="Walden cover">
+        <img src="covers/money.jpg" alt="Money cover">
+      </div>
+    </section>
+    <section class="favorites" aria-labelledby="favorites-title">
+      <div class="section-heading"><p class="eyebrow">The shortlist</p><h2 id="favorites-title">Books I recommend</h2></div>
+      <div class="favorite-grid" id="favorites"></div>
+    </section>
+    <section class="years" aria-labelledby="years-title">
+      <div class="section-heading"><p class="eyebrow">The archive</p><h2 id="years-title">Finished reading</h2></div>
+      <nav class="year-nav" id="year-nav" aria-label="Jump to reading year"></nav>
+      <div id="year-list"></div>
+    </section>
+    <footer>Made from <a href="https://github.com/cupOJoseph/my-reading-list">my-reading-list</a>. Cover thumbnails via <a href="https://openlibrary.org/">Open Library</a>.</footer>
+  </main>
+</body>
+</html>
