@@ -22,6 +22,13 @@ h1, h2 { margin-bottom: 30px; font-size: clamp(2.7rem, 5vw, 4.5rem); line-height
 .year ol { columns: 2; column-gap: 45px; margin: 0; padding-left: 25px; }
 .year li { break-inside: avoid; padding: 0 10px 12px 0; }
 .year li::marker { color: #a5362b; font-size: .75rem; }
+.suggestion { display: grid; gap: 12px; margin-top: 32px; padding-top: 32px; border-top: 1px solid #c9c7bd; }
+.suggestion label { font-weight: 700; }
+.suggestion-fields { display: flex; gap: 10px; max-width: 660px; }
+.suggestion input { min-width: 0; flex: 1; padding: 12px 14px; border: 1px solid #9c9e94; border-radius: 3px; background: #fffdf8; color: inherit; font: inherit; }
+.suggestion button { padding: 12px 18px; border: 1px solid #292a23; border-radius: 3px; background: #292a23; color: #fffdf8; font: inherit; cursor: pointer; }
+.suggestion button:hover { background: #a5362b; border-color: #a5362b; }
+.suggestion p { margin: 0; color: #6c6e64; font-size: .83rem; }
 @media (max-width: 760px) {
   .favorite-grid { grid-template-columns: 1fr; }
   .year { grid-template-columns: 1fr; gap: 16px; }
@@ -31,4 +38,5 @@ h1, h2 { margin-bottom: 30px; font-size: clamp(2.7rem, 5vw, 4.5rem); line-height
   .site-header { font-size: .75rem; }
   .favorite { padding: 16px; gap: 15px; }
   .favorite img { width: 74px; height: 112px; }
+  .suggestion-fields { flex-direction: column; }
 }
