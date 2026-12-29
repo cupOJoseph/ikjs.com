@@ -1,4 +1,4 @@
-const source = 'https://raw.githubusercontent.com/cupOJoseph/my-reading-list/master/README.md';
+const source = 'https://raw.githubusercontent.com/cupOJoseph/my-reading-list/main/README.md';
 const covers = [
   ['Dune by Frank Herbert', 'covers/dune.jpg'],
   ['The Happy City by Charles Montgomery', 'covers/happy-city.jpg'],
@@ -87,7 +87,7 @@ async function load() {
   let response;
   let fromFallback = false;
   try {
-    response = await fetch(source);
+    response = await fetch(source, { cache: 'no-store' });
     if (!response.ok) throw new Error('GitHub unavailable');
   } catch {
     fromFallback = true;
